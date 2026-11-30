@@ -16,7 +16,7 @@ The framework combines Logistic Regression, Bayesian Logistic Regression, Bayesi
 
 - Analyse workplace factors associated with employee burnout.
 - Develop predictive models to identify employees at risk of burnout.
-- Compare conventional and Bayesian logistic regression approaches.
+- Compare conventional and Bayesian Logistic Regression approaches.
 - Quantify predictive uncertainty using Bayesian inference.
 - Investigate probabilistic dependencies between workplace variables.
 - Explore potential causal relationships between employee working conditions and burnout.
@@ -24,9 +24,9 @@ The framework combines Logistic Regression, Bayesian Logistic Regression, Bayesi
 
 ## Dataset
 
-**Work From Home Employee Burnout Dataset**
+**Dataset:** Work From Home Employee Burnout Dataset
 
-The project uses a dataset containing information about employees' work patterns, lifestyle factors and burnout indicators.
+The project uses employee-related data containing information about work patterns, lifestyle factors and burnout indicators.
 
 ### Key Variables
 
@@ -65,32 +65,43 @@ Logistic Regression is implemented as the baseline classification model.
 
 The model estimates the probability of an employee belonging to the high-burnout category.
 
-\[
-P(Y=1|X)=\frac{1}{1+e^{-(\beta_0+\beta_1X_1+\cdots+\beta_nX_n)}}
-\]
+The logistic regression equation is:
 
-This provides a baseline for evaluating the probabilistic modelling approach.
+$$
+P(Y=1 \mid X) =
+\frac{1}{1+e^{-(\beta_0+\beta_1X_1+\cdots+\beta_nX_n)}}
+$$
+
+Where:
+
+- $Y$ represents the burnout classification.
+- $X_1, X_2, \ldots, X_n$ represent input features.
+- $\beta_0$ represents the intercept.
+- $\beta_1, \beta_2, \ldots, \beta_n$ represent model coefficients.
+
+This model provides a baseline for evaluating the probabilistic modelling approach.
 
 ### 3. Bayesian Logistic Regression
 
 Bayesian Logistic Regression is implemented using PyMC.
 
-Unlike conventional logistic regression, Bayesian modelling estimates probability distributions over model parameters rather than relying exclusively on point estimates.
+Unlike conventional Logistic Regression, Bayesian modelling estimates probability distributions over model parameters rather than relying exclusively on point estimates.
 
 The model incorporates prior distributions and updates them using observed data to obtain posterior distributions.
 
-The posterior distribution is:
+Bayes' theorem:
 
-\[
-P(\theta|D)=\frac{P(D|\theta)P(\theta)}{P(D)}
-\]
+$$
+P(\theta \mid D) =
+\frac{P(D \mid \theta)P(\theta)}{P(D)}
+$$
 
 Where:
 
-- \(P(\theta|D)\): Posterior distribution.
-- \(P(D|\theta)\): Likelihood.
-- \(P(\theta)\): Prior distribution.
-- \(P(D)\): Evidence.
+- $P(\theta \mid D)$ represents the posterior distribution.
+- $P(D \mid \theta)$ represents the likelihood.
+- $P(\theta)$ represents the prior distribution.
+- $P(D)$ represents the evidence.
 
 **Implementation:**
 
@@ -104,7 +115,20 @@ Where:
 
 Bayesian Networks are explored to represent probabilistic dependencies between employee working conditions and burnout.
 
-The network uses a directed acyclic graph (DAG) to represent relationships between variables.
+A Bayesian Network uses a Directed Acyclic Graph (DAG) to represent relationships between variables.
+
+The joint probability distribution can be factorized as:
+
+$$
+P(X_1,X_2,\ldots,X_n)
+=
+\prod_{i=1}^{n}P(X_i \mid Pa(X_i))
+$$
+
+Where:
+
+- $X_i$ represents a variable in the network.
+- $Pa(X_i)$ represents the parent nodes of that variable.
 
 This allows investigation of how variables such as sleep hours, work hours, screen time and breaks are probabilistically associated with burnout.
 
@@ -115,7 +139,7 @@ This allows investigation of how variables such as sleep hours, work hours, scre
 - Learning or specifying network dependencies.
 - Performing probabilistic inference.
 
-Library: pgmpy.
+Library: `pgmpy`.
 
 ### 5. Causal Inference
 
@@ -123,7 +147,7 @@ Causal inference is used to investigate whether changes in workplace-related fac
 
 The project explores the relationship between sleep duration and employee burnout while considering working hours as a potential confounder.
 
-**Causal Variables:**
+**Causal Variables**
 
 | Role | Variable |
 |---|---|
@@ -133,9 +157,34 @@ The project explores the relationship between sleep duration and employee burnou
 
 The causal analysis follows a backdoor-adjustment approach to estimate the Average Treatment Effect (ATE).
 
+The Average Treatment Effect is defined as:
+
+$$
+ATE = E[Y(1)-Y(0)]
+$$
+
+Where:
+
+- $Y(1)$ represents the potential outcome under treatment.
+- $Y(0)$ represents the potential outcome without treatment.
+
+The backdoor adjustment formula is:
+
+$$
+P(Y \mid do(X=x))
+=
+\sum_z P(Y \mid X=x,Z=z)P(Z=z)
+$$
+
+Where:
+
+- $X$ represents the treatment variable (Sleep Hours).
+- $Y$ represents the outcome (High Burnout).
+- $Z$ represents the confounder (Work Hours).
+
 The DoWhy framework is used to define the causal model, estimate the effect and investigate its validity.
 
-The estimated backdoor-adjusted ATE was approximately 0.00255 in the original analysis.
+The estimated backdoor-adjusted ATE was approximately **0.00255** in the original analysis.
 
 This result is treated as exploratory rather than evidence of a meaningful causal effect, particularly because the dataset contains very few high-burnout observations.
 
@@ -181,7 +230,7 @@ This imbalance creates challenges for:
 - Posterior uncertainty interpretation.
 - Reliable causal effect estimation.
 
-Consequently, the causal estimates should be interpreted cautiously and should not be treated as definitive evidence of causal relationships.
+Consequently, causal estimates should be interpreted cautiously and should not be treated as definitive evidence of causal relationships.
 
 The project highlights the importance of considering data quality, class imbalance and uncertainty when analysing workplace well-being.
 
@@ -222,36 +271,40 @@ burnout_causal_ml/
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
 cd burnout_causal_ml
 ```
 
-Create a virtual environment:
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment:
+### 3. Activate the Environment
+
+**Windows:**
 
 ```bash
-# Windows
 venv\Scripts\activate
+```
 
-# Linux / macOS
+**Linux / macOS:**
+
+```bash
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 4. Install Dependencies
 
 ```bash
 pip install numpy pandas matplotlib seaborn scikit-learn pymc arviz pgmpy dowhy jupyter
 ```
 
-Launch Jupyter Notebook:
+### 5. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
@@ -273,6 +326,10 @@ jupyter notebook
 
 The project investigates the integration of predictive modelling, Bayesian inference and causal reasoning for understanding employee burnout.
 
----
+## Conclusion
 
-*The central objective is to move beyond predicting employee burnout and investigate the probabilistic and causal relationships underlying workplace well-being.*
+This project explores how probabilistic machine learning and causal inference can complement conventional predictive modelling in employee burnout analysis.
+
+By combining predictive performance, uncertainty estimation and causal reasoning, the study aims to provide a more comprehensive understanding of workplace factors associated with employee well-being.
+
+**The central objective is to move beyond predicting employee burnout and investigate the probabilistic and causal relationships underlying workplace well-being.**
